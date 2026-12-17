@@ -1,0 +1,22 @@
+# Python / Django
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.sqlite3
+backend/.env
+backend/staticfiles/
+backend/.pytest_cache/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+frontend/tsconfig.tsbuildinfo
+
+# Docs / PRD (kept local, not committed)
+document/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
