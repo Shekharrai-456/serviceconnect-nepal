@@ -17,6 +17,7 @@ htmlcov/
 .env
 staticfiles/
 media/
+private_media/
 
 # Logs
 *.log

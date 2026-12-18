@@ -1,7 +1,26 @@
+"use client";
+
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { LogOut, ShieldCheck } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 
 export function Navbar() {
+  const { user, loading, logout } = useAuth();
+  const router = useRouter();
+
+  const dashboardHref =
+    user?.role === "admin"
+      ? "/admin/providers"
+      : user?.role === "provider"
+        ? "/provider/profile"
+        : "/customer/dashboard";
+
+  async function handleLogout() {
+    await logout();
+    router.push("/login");
+  }
+
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
@@ -20,18 +39,40 @@ export function Navbar() {
           <Link href="/categories" className="hidden sm:inline hover:text-indigo-600">
             Categories
           </Link>
-          <Link
-            href="/login"
-            className="rounded-md px-3 py-1.5 text-slate-700 hover:bg-slate-100"
-          >
-            Log in
-          </Link>
-          <Link
-            href="/register"
-            className="rounded-md bg-indigo-600 px-3 py-1.5 text-white hover:bg-indigo-700"
-          >
-            Sign up
-          </Link>
+
+          {loading ? null : user ? (
+            <>
+              <Link
+                href={dashboardHref}
+                className="rounded-md bg-indigo-50 px-3 py-1.5 text-indigo-700 hover:bg-indigo-100"
+              >
+                {user.name}
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-slate-600 hover:bg-slate-100"
+              >
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Log out</span>
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="rounded-md px-3 py-1.5 text-slate-700 hover:bg-slate-100"
+              >
+                Log in
+              </Link>
+              <Link
+                href="/register"
+                className="rounded-md bg-indigo-600 px-3 py-1.5 text-white hover:bg-indigo-700"
+              >
+                Sign up
+              </Link>
+            </>
+          )}
         </nav>
       </div>
     </header>
